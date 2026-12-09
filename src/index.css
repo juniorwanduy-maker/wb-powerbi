@@ -15,6 +15,7 @@
     --violet: 70 100% 80%;   /* #F0FF99 limão claro (apoio) */
     --destructive: 0 75% 62%;
     --radius: 1.5rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
@@ -34,10 +35,56 @@
   /* Rótulo técnico em fonte mono, ex: // 01 VENDAS */
   .label { @apply font-mono text-label uppercase text-muted; }
 
-  .card { @apply rounded-lg border border-line/80 bg-surface; }
+  .card { @apply relative isolate rounded-lg border border-line/80 bg-surface; }
 
   /* Cartão em destaque, verde-limão sólido (como na referência) */
-  .card-brand { @apply rounded-lg bg-brand text-bg; }
+  .card-brand { @apply relative isolate rounded-lg bg-brand text-bg; }
+
+  /* Luz que segue o mouse dentro dos cartões (posição definida em Layout.tsx) */
+  .card::before,
+  .card-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 500ms var(--ease);
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--brand) / 0.09), transparent 60%);
+  }
+  .card-brand::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), hsl(0 0% 100% / 0.35), transparent 60%); }
+  .card:hover::before,
+  .card-brand:hover::before { opacity: 1; }
+
+  /* Cartão que sobe e brilha ao passar o mouse */
+  .card-hover {
+    transition: translate 500ms var(--ease), box-shadow 500ms var(--ease), border-color 500ms var(--ease);
+  }
+  .card-hover:hover {
+    translate: 0 -6px;
+    border-color: hsl(var(--brand) / 0.45);
+    box-shadow: 0 24px 60px -28px hsl(var(--brand) / 0.45);
+  }
+  .card-brand.card-hover:hover { box-shadow: 0 24px 60px -20px hsl(var(--brand) / 0.6); }
+
+  /* Link de menu com sublinhado que cresce */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: hsl(var(--brand));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 500ms var(--ease);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 
   .grid-bg {
     background-image:
@@ -51,19 +98,24 @@
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-brand via-[hsl(90_85%_62%)] to-cyan bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand via-cyan to-brand bg-[length:200%_auto] bg-clip-text text-transparent animate-shimmer;
   }
 
-  .link-arrow { @apply inline-flex items-center gap-2 font-mono text-sm text-brand transition-[gap,color] duration-300 ease-soft hover:gap-3 hover:text-fg; }
+  .link-arrow { @apply inline-flex items-center gap-2 font-mono text-sm text-brand transition-[gap,color] duration-500 ease-soft hover:gap-3 hover:text-fg; }
 
   .img-zoom { @apply h-full w-full object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]; }
 }
 
 @layer utilities {
+  /* Entrada suave ao rolar: sobe, ganha nitidez e aparece. O atraso (--d) vale só para a entrada. */
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(28px) scale(0.985);
+    filter: blur(6px);
+    transition-property: opacity, transform, filter, translate, box-shadow, border-color, background-color;
+    transition-duration: 1000ms, 1000ms, 1000ms, 500ms, 500ms, 500ms, 500ms;
+    transition-timing-function: var(--ease);
+    transition-delay: var(--d, 0ms), var(--d, 0ms), var(--d, 0ms), 0s, 0s, 0s, 0s;
   }
-  .reveal.is-visible { opacity: 1; transform: none; }
+  .reveal.is-visible { opacity: 1; transform: none; filter: blur(0); }
 }

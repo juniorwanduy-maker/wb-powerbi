@@ -4,12 +4,12 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium text-sm transition-all duration-300 ease-soft disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium text-sm transition-all duration-500 ease-soft active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:transition-transform [&_svg]:duration-500 [&_svg]:ease-soft hover:[&_svg]:translate-x-1",
   {
     variants: {
       variant: {
-        primary: "bg-brand text-bg hover:bg-fg hover:shadow-[0_0_32px_hsl(var(--brand)/0.35)]",
-        outline: "border border-line bg-surface/60 text-fg hover:border-brand hover:text-brand",
+        primary: "bg-brand text-bg hover:-translate-y-0.5 hover:bg-[hsl(76_100%_66%)] hover:shadow-[0_12px_36px_-8px_hsl(var(--brand)/0.6)]",
+        outline: "border border-line bg-surface/60 text-fg hover:-translate-y-0.5 hover:border-brand hover:text-brand hover:shadow-[0_12px_36px_-16px_hsl(var(--brand)/0.4)]",
         ghost: "text-fg hover:text-brand",
       },
       size: { default: "h-11 px-6", lg: "h-12 px-7 text-[0.95rem]", sm: "h-9 px-4 text-xs" },

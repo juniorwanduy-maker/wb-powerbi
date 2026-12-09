@@ -7,7 +7,7 @@ import { OpenDashboardButton } from "./OpenDashboardButton";
 /** Cartão de dashboard: prévia, área, título, resumo, link de detalhe e botão para abrir. */
 export function DashboardCard({ dashboard }: { dashboard: Dashboard }) {
   return (
-    <article className="card group flex h-full flex-col p-3 transition-[border-color,transform] duration-300 ease-soft hover:-translate-y-1 hover:border-brand/50">
+    <article className="card card-hover group flex h-full flex-col p-3">
       <Link to={`/dashboards/${dashboard.slug}`} aria-label={`Ver detalhes: ${dashboard.title}`}>
         <DashboardPreview dashboard={dashboard} />
       </Link>

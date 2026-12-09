@@ -17,7 +17,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: Reve
     <Tag
       ref={ref}
       className={cn("reveal", inView && "is-visible", className)}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ "--d": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </Tag>

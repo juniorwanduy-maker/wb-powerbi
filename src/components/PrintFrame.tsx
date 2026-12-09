@@ -6,7 +6,7 @@ export function PrintFrame({ dashboard, className }: { dashboard: Dashboard; cla
   return (
     <div className={cn("relative", className)}>
       <div className="absolute -inset-4 rounded-[2rem] bg-brand/10 blur-3xl" aria-hidden />
-      <div className="card relative p-3">
+      <div className="card card-hover relative p-3">
         <img src={dashboard.image} alt={`Print do dashboard ${dashboard.title}`} className="w-full rounded-md" loading="lazy" />
       </div>
     </div>

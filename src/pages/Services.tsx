@@ -25,7 +25,7 @@ export default function Services() {
           {services.map((s, i) => {
             const Icon = icons[i % icons.length];
             return (
-              <Reveal as="li" key={s.number} delay={i * 60} className="card group grid gap-6 p-7 transition-colors duration-300 hover:border-brand/50 md:grid-cols-12 md:gap-8 md:p-10">
+              <Reveal as="li" key={s.number} delay={i * 60} className="card card-hover group grid gap-6 p-7 md:grid-cols-12 md:gap-8 md:p-10">
                 <div className="flex items-center gap-4 md:col-span-1 md:flex-col md:items-start">
                   <span className="font-mono text-sm text-brand">{s.number}</span>
                   <Icon className="h-6 w-6 text-muted transition-colors group-hover:text-brand" aria-hidden />

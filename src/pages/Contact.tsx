@@ -112,7 +112,7 @@ export default function Contact() {
                 href={c.href}
                 target={c.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="card flex items-start gap-4 p-5 transition-colors hover:border-brand/50"
+                className="card card-hover flex items-start gap-4 p-5"
               >
                 {content}
               </a>

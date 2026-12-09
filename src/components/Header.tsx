@@ -37,7 +37,7 @@ export function Header() {
         Pular para o conteúdo
       </a>
       <div className="container flex items-center justify-between">
-        <Link to="/" aria-label="WB Business Intelligence, página inicial">
+        <Link to="/" aria-label="WB Business Intelligence, página inicial" className="group">
           <Logo />
         </Link>
 
@@ -48,7 +48,7 @@ export function Header() {
                 <NavLink
                   to={l.to}
                   className={({ isActive }) =>
-                    cn("text-sm transition-colors duration-300 hover:text-brand", isActive ? "text-brand" : "text-fg/80")
+                    cn("nav-link text-sm transition-colors duration-500 hover:text-brand", isActive ? "text-brand" : "text-fg/80")
                   }
                 >
                   {l.label}
@@ -88,12 +88,16 @@ export function Header() {
       >
         <nav aria-label="Menu móvel" className="container flex h-full flex-col gap-10 pb-10 pt-10">
           <ul className="space-y-2">
-            <li>
-              <NavLink to="/" end className="block border-b border-line py-4 font-display text-3xl font-semibold">Início</NavLink>
+            <li className={cn("transition-[opacity,transform] duration-700 ease-soft", open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
+              <NavLink to="/" end className="block border-b border-line py-4 font-display text-3xl font-semibold transition-colors hover:text-brand">Início</NavLink>
             </li>
-            {navLinks.map((l) => (
-              <li key={l.to}>
-                <NavLink to={l.to} className={({ isActive }) => cn("block border-b border-line py-4 font-display text-3xl font-semibold", isActive && "text-brand")}>
+            {navLinks.map((l, i) => (
+              <li
+                key={l.to}
+                className={cn("transition-[opacity,transform] duration-700 ease-soft", open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}
+                style={{ transitionDelay: open ? `${(i + 1) * 70}ms` : "0ms" }}
+              >
+                <NavLink to={l.to} className={({ isActive }) => cn("block border-b border-line py-4 font-display text-3xl font-semibold transition-colors hover:text-brand", isActive && "text-brand")}>
                   {l.label}
                 </NavLink>
               </li>

@@ -17,13 +17,34 @@ function ScrollManager() {
   return null;
 }
 
+/** Faz a luz dos cartões seguir o mouse (variáveis --mx e --my usadas no CSS). */
+function CardSpotlight() {
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest?.(".card, .card-brand") as HTMLElement | null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+  return null;
+}
+
 export function Layout() {
+  const { pathname } = useLocation();
   return (
     <>
       <ScrollManager />
+      <CardSpotlight />
       <Header />
       <main id="conteudo" tabIndex={-1} className="min-h-screen overflow-x-clip outline-none">
-        <Outlet />
+        {/* Transição suave a cada troca de página */}
+        <div key={pathname} className="animate-page-in">
+          <Outlet />
+        </div>
       </main>
       <Footer />
       <Toaster />

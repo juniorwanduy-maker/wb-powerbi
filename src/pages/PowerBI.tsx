@@ -51,9 +51,9 @@ export default function PowerBI() {
             {powerBi.steps.map((s, i) => {
               const Icon = stepIcons[i];
               return (
-                <Reveal as="li" key={s.title} delay={i * 80} className="card relative p-6">
+                <Reveal as="li" key={s.title} delay={i * 80} className="card card-hover group relative p-6">
                   <div className="flex items-center justify-between">
-                    <Icon className="h-6 w-6 text-brand" aria-hidden />
+                    <Icon className="h-6 w-6 text-brand transition-transform duration-700 ease-soft group-hover:-translate-y-1 group-hover:scale-110" aria-hidden />
                     <span className="font-mono text-xs text-muted">0{i + 1}</span>
                   </div>
                   <h3 className="mt-6 text-lg">{s.title}</h3>
@@ -74,7 +74,7 @@ export default function PowerBI() {
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {powerBi.uses.map((u, i) => (
-              <Reveal key={u.title} delay={(i % 3) * 80} className={i === 1 ? "card-brand p-8" : "card p-8"}>
+              <Reveal key={u.title} delay={(i % 3) * 80} className={i === 1 ? "card-brand card-hover p-8" : "card card-hover p-8"}>
                 <span className={i === 1 ? "font-mono text-xs" : "font-mono text-xs text-brand"}>0{i + 1}</span>
                 <h3 className="mt-4 text-xl">{u.title}</h3>
                 <p className={i === 1 ? "mt-3 text-sm leading-relaxed text-bg/75" : "mt-3 text-sm leading-relaxed text-muted"}>{u.text}</p>
