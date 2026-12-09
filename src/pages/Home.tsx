@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BarChart3, Database, RefreshCw, GraduationCap, Workflow, Check } from "lucide-react";
+import { ArrowRight, BarChart3, Database, RefreshCw, GraduationCap, Workflow, Check, LayoutDashboard } from "lucide-react";
 import { dashboards } from "@/data/dashboards";
-import { images, powerBi, services, stats } from "@/data/site";
-import { DashboardPreview } from "@/components/DashboardPreview";
+import { powerBi, services, stats } from "@/data/site";
 import { DashboardCard } from "@/components/DashboardCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CtaBlock } from "@/components/CtaBlock";
-import { Img } from "@/components/Img";
 import { Button } from "@/components/ui/button";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
@@ -15,7 +13,7 @@ const serviceIcons = [BarChart3, Database, RefreshCw, Workflow, GraduationCap];
 
 export default function Home() {
   useDocumentTitle();
-  const [hero, ...rest] = dashboards;
+  const [front, back1, back2] = dashboards;
 
   return (
     <>
@@ -47,24 +45,36 @@ export default function Home() {
             </div>
           </div>
           <div className="relative lg:col-span-6 animate-fade-up [animation-delay:300ms]">
-            <div className="absolute -inset-6 rounded-[2rem] bg-brand/10 blur-3xl" aria-hidden />
-            <div className="card relative p-3 shadow-2xl">
-              <div className="mb-3 flex items-center gap-1.5 px-1">
-                <span className="h-2.5 w-2.5 rounded-full bg-line" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line" />
-                <span className="h-2.5 w-2.5 rounded-full bg-line" />
-                <span className="ml-3 font-mono text-[0.65rem] text-muted">{hero.title}</span>
+            <div className="absolute inset-8 rounded-full bg-brand/20 blur-[90px]" aria-hidden />
+            <div className="relative aspect-[6/5]">
+              <figure className="absolute left-0 top-[4%] w-[64%] -rotate-6 overflow-hidden rounded-md border border-line opacity-70 shadow-2xl">
+                <img src={back1.image} alt={`Print do dashboard ${back1.title}`} className="w-full" />
+              </figure>
+              <figure className="absolute right-0 top-0 w-[64%] rotate-6 overflow-hidden rounded-md border border-line opacity-70 shadow-2xl">
+                <img src={back2.image} alt={`Print do dashboard ${back2.title}`} className="w-full" />
+              </figure>
+              <Link
+                to={`/dashboards/${front.slug}`}
+                className="group absolute bottom-[6%] left-[7%] w-[86%] overflow-hidden rounded-lg border border-brand/40 bg-surface p-2 shadow-[0_30px_80px_-20px_hsl(var(--brand)/0.45)]"
+              >
+                <img src={front.image} alt={`Print do dashboard ${front.title}`} className="w-full rounded-md transition-transform duration-700 ease-soft group-hover:scale-[1.02]" />
+              </Link>
+              <div className="card-brand absolute -bottom-2 left-0 flex items-center gap-3 px-4 py-3 shadow-xl sm:left-[-4%]">
+                <LayoutDashboard className="h-5 w-5" aria-hidden />
+                <p className="text-sm font-semibold leading-tight">
+                  {dashboards.length} dashboards
+                  <span className="block text-xs font-medium opacity-70">no portfólio</span>
+                </p>
               </div>
-              <DashboardPreview dashboard={hero} animated />
             </div>
           </div>
         </div>
 
         {/* Números */}
         <div className="container relative pb-16">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="bg-bg px-6 py-7">
+          <dl className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {stats.map((s, i) => (
+              <div key={s.label} className={i === 0 ? "card-brand px-6 py-7 [&_dt]:text-bg/70" : "card px-6 py-7"}>
                 <dt className="label">{s.label}</dt>
                 <dd className="mt-2 font-display text-3xl font-semibold md:text-4xl">{s.value}</dd>
               </div>
@@ -77,7 +87,15 @@ export default function Home() {
       <section className="py-section" aria-labelledby="pbi-titulo">
         <div className="container grid items-center gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <Img src={images.analyticsLaptop} alt="Notebook exibindo gráficos e indicadores de um dashboard" frameClassName="aspect-[4/5] rounded-lg border border-line" />
+            <div className="relative">
+              <div className="absolute -inset-4 rounded-[2rem] bg-brand/10 blur-3xl" aria-hidden />
+              <div className="card relative p-3">
+                <img src={dashboards[3].image} alt={`Print do dashboard ${dashboards[3].title}`} className="w-full rounded-md" loading="lazy" />
+              </div>
+              <div className="card relative -mt-10 ml-auto w-[70%] p-3 shadow-2xl">
+                <img src={dashboards[5].image} alt={`Print do dashboard ${dashboards[5].title}`} className="w-full rounded-md" loading="lazy" />
+              </div>
+            </div>
           </Reveal>
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={120}>
             <SectionLabel index="01">O que é Power BI</SectionLabel>
@@ -113,7 +131,7 @@ export default function Home() {
             </p>
           </Reveal>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {rest.slice(0, 3).map((d, i) => (
+            {dashboards.slice(3, 6).map((d, i) => (
               <Reveal key={d.slug} delay={i * 100}>
                 <DashboardCard dashboard={d} />
               </Reveal>
@@ -136,20 +154,20 @@ export default function Home() {
             <SectionLabel index="03">Serviços</SectionLabel>
             <h2 id="serv-titulo" className="mt-6 text-display-sm">Do dado bruto ao painel na tela da diretoria</h2>
           </Reveal>
-          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => {
               const Icon = serviceIcons[i % serviceIcons.length];
               return (
-                <Reveal key={s.title} delay={i * 80} className="group bg-bg p-8 transition-colors duration-300 hover:bg-surface">
+                <Reveal key={s.title} delay={i * 80} className="card group p-8 transition-colors duration-300 hover:border-brand/50">
                   <Icon className="h-6 w-6 text-brand" aria-hidden />
                   <h3 className="mt-6 text-xl">{s.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{s.description}</p>
                 </Reveal>
               );
             })}
-            <Reveal className="flex flex-col justify-between bg-surface p-8">
-              <p className="font-display text-xl font-semibold">Não sabe por onde começar?</p>
-              <Link to="/servicos" className="link-arrow mt-6">
+            <Reveal className="card-brand flex flex-col justify-between p-8">
+              <p className="font-display text-2xl font-semibold">Não sabe por onde começar?</p>
+              <Link to="/servicos" className="mt-6 inline-flex items-center gap-2 font-semibold transition-[gap] duration-300 hover:gap-3">
                 Ver todos os serviços <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </Reveal>

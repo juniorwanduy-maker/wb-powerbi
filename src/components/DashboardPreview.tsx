@@ -27,8 +27,8 @@ interface Props {
 export function DashboardPreview({ dashboard, className, animated = false }: Props) {
   if (dashboard.image) {
     return (
-      <div className={cn("overflow-hidden rounded-md border border-line bg-bg", className)}>
-        <img src={dashboard.image} alt={`Print do dashboard ${dashboard.title}`} className="img-zoom" loading="lazy" />
+      <div className={cn("aspect-[16/9] overflow-hidden rounded-md border border-line bg-bg", className)}>
+        <img src={dashboard.image} alt={`Print do dashboard ${dashboard.title}`} className="img-zoom object-top" loading="lazy" />
       </div>
     );
   }

@@ -1,8 +1,9 @@
 import { BarChart3, Database, RefreshCw, Workflow, GraduationCap } from "lucide-react";
-import { images, services } from "@/data/site";
+import { services } from "@/data/site";
+import { dashboards } from "@/data/dashboards";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
-import { Img } from "@/components/Img";
+import { PrintFrame } from "@/components/PrintFrame";
 import { SectionLabel } from "@/components/SectionLabel";
 import { CtaBlock } from "@/components/CtaBlock";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
@@ -53,7 +54,7 @@ export default function Services() {
             </p>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:col-start-8" delay={120}>
-            <Img src={images.teamMeeting} alt="Equipe reunida analisando resultados num notebook" frameClassName="aspect-[4/3] rounded-lg border border-line" />
+            <PrintFrame dashboard={dashboards[2]} />
           </Reveal>
         </div>
       </section>

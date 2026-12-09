@@ -50,7 +50,7 @@ export default function DashboardDetail() {
 
       {/* Visualização: incorporado (iframe), print ou prévia */}
       <Reveal className="container py-12 md:py-16">
-        <div className="card p-3">
+        <div className={dashboard.embedUrl ? "card p-3" : "card mx-auto max-w-5xl p-3"}>
           {dashboard.embedUrl ? (
             <div className="aspect-[16/10] overflow-hidden rounded-md">
               <iframe
@@ -62,7 +62,7 @@ export default function DashboardDetail() {
               />
             </div>
           ) : (
-            <DashboardPreview dashboard={dashboard} animated className="md:p-6" />
+            <DashboardPreview dashboard={dashboard} animated className={dashboard.image ? "aspect-auto [&_img]:object-contain" : "md:p-6"} />
           )}
         </div>
         {!dashboard.embedUrl && !dashboard.image && (

@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Plug, Filter, Calculator, BarChart3, Share2 } from "lucide-react";
-import { images, powerBi } from "@/data/site";
+import { powerBi } from "@/data/site";
+import { dashboards } from "@/data/dashboards";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { SectionLabel } from "@/components/SectionLabel";
-import { Img } from "@/components/Img";
+import { PrintFrame } from "@/components/PrintFrame";
 import { CtaBlock } from "@/components/CtaBlock";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
@@ -34,7 +35,7 @@ export default function PowerBI() {
             <blockquote className="mt-8 border-l-2 border-brand pl-5 leading-relaxed text-muted">{powerBi.simple}</blockquote>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:col-start-8" delay={120}>
-            <Img src={images.chartsLaptop} alt="Tela de computador com gráficos de desempenho" frameClassName="aspect-[4/3] rounded-lg border border-line" />
+            <PrintFrame dashboard={dashboards[0]} />
           </Reveal>
         </div>
       </section>
@@ -71,12 +72,12 @@ export default function PowerBI() {
             <SectionLabel index="03">Para que serve</SectionLabel>
             <h2 id="para-que-serve" className="mt-6 text-display-sm">O que muda na rotina da empresa</h2>
           </Reveal>
-          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {powerBi.uses.map((u, i) => (
-              <Reveal key={u.title} delay={(i % 3) * 80} className="bg-bg p-8">
-                <span className="font-mono text-xs text-brand">0{i + 1}</span>
+              <Reveal key={u.title} delay={(i % 3) * 80} className={i === 1 ? "card-brand p-8" : "card p-8"}>
+                <span className={i === 1 ? "font-mono text-xs" : "font-mono text-xs text-brand"}>0{i + 1}</span>
                 <h3 className="mt-4 text-xl">{u.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{u.text}</p>
+                <p className={i === 1 ? "mt-3 text-sm leading-relaxed text-bg/75" : "mt-3 text-sm leading-relaxed text-muted"}>{u.text}</p>
               </Reveal>
             ))}
           </div>

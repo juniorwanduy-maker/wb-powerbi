@@ -53,9 +53,11 @@ export default function Dashboards() {
           ))}
         </div>
 
-        <p className="mt-10 text-center font-mono text-xs text-muted">
-          Os painéis marcados como "Modelo" usam dados fictícios para demonstração.
-        </p>
+        {dashboards.some((d) => d.isTemplate) && (
+          <p className="mt-10 text-center font-mono text-xs text-muted">
+            Os painéis marcados como "Modelo" usam dados fictícios para demonstração.
+          </p>
+        )}
       </section>
 
       <CtaBlock />

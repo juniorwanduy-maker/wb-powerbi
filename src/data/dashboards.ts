@@ -1,138 +1,152 @@
 import type { Dashboard, DashboardArea } from "@/lib/types";
+import { links } from "./links";
 
 /**
  * DASHBOARDS DO PORTFÓLIO
  *
- * Os 6 itens abaixo são MODELOS. Para trocar por um dashboard real:
- *  1. link:      cole o link de "Publicar na Web" do Power BI (ou do app.powerbi.com).
- *  2. embedUrl:  (opcional) cole o mesmo link de "Publicar na Web" para mostrar o
- *                dashboard interativo dentro da página de detalhe.
- *  3. image:     (opcional) salve um print em /public/dashboards/ e informe o caminho,
- *                ex: "/dashboards/vendas.png". Sem print, aparece a prévia ilustrativa.
- *  4. isTemplate: mude para false para remover o selo "Modelo".
- *  5. Ajuste título, textos, KPIs e fontes de dados.
+ *  - Os LINKS de cada dashboard ficam no arquivo src/data/links.ts (é só colar lá).
+ *  - Os PRINTS ficam em public/dashboards/. Para trocar por um print maior ou mais nítido,
+ *    salve a nova imagem com o MESMO nome do arquivo (ex: logistica.png).
+ *  - Aqui ficam os textos: título, resumo, o que mostra, para que serve, KPIs e fontes.
+ *  - Para adicionar um dashboard, copie um bloco, mude o slug (vira o endereço
+ *    /dashboards/slug) e crie o link correspondente em links.ts.
  */
-export const areas: DashboardArea[] = ["Vendas", "Financeiro", "RH", "Marketing", "Operações", "Estoque"];
+export const areas: DashboardArea[] = ["Vendas", "Varejo", "Financeiro", "Logística", "Agronegócio", "Setor Público"];
+
+/** Se o link for do "Publicar na Web" do Power BI, ele também serve para mostrar o painel interativo. */
+const embedFrom = (link: string) => (link.startsWith("https://app.powerbi.com/view") ? link : undefined);
 
 export const dashboards: Dashboard[] = [
   {
-    slug: "vendas-comercial",
-    title: "Painel Comercial de Vendas",
+    slug: "analise-de-vendas",
+    title: "Dashboard de Análise de Vendas",
     area: "Vendas",
-    summary: "Faturamento, metas e desempenho por vendedor, região e produto.",
+    summary: "Faturamento, quantidade vendida, marcas e continentes em uma visão única.",
     whatItShows:
-      "Mostra o faturamento do período comparado à meta e ao ano anterior, o ranking de vendedores, a evolução mensal das vendas e a participação de cada produto e região no resultado.",
+      "Mostra o faturamento total e a quantidade vendida, o produto mais vendido, a evolução de faturamento e quantidade mês a mês, as vendas por marca e o faturamento por continente num mapa, com filtro por cliente.",
     purpose: [
-      "Acompanhar diariamente se a meta do mês será atingida",
-      "Identificar vendedores e regiões que precisam de apoio",
-      "Descobrir quais produtos puxam ou derrubam o faturamento",
-      "Preparar reuniões comerciais com números atualizados em segundos",
+      "Acompanhar o faturamento e o volume vendido ao longo do ano",
+      "Descobrir quais marcas e produtos puxam o resultado",
+      "Enxergar em quais continentes e mercados a empresa vende mais",
+      "Comparar meses e identificar sazonalidade nas vendas",
     ],
-    kpis: ["Faturamento", "% da meta", "Ticket médio", "Nº de pedidos", "Crescimento vs ano anterior"],
-    audience: "Diretoria comercial, gerentes e equipe de vendas",
-    sources: ["ERP", "CRM", "Planilhas de metas"],
-    link: "",
-    isTemplate: true,
+    kpis: ["Faturamento", "Quantidade vendida", "Produto mais vendido", "Vendas por marca", "Faturamento por continente"],
+    audience: "Diretoria comercial, gerentes de produto e equipe de vendas",
+    sources: ["ERP", "Base de vendas", "Excel"],
+    link: links.vendas,
+    embedUrl: embedFrom(links.vendas),
+    image: "/dashboards/vendas.png",
+    isTemplate: false,
     accent: "brand",
   },
   {
-    slug: "financeiro-dre",
-    title: "Financeiro e DRE Gerencial",
-    area: "Financeiro",
-    summary: "Receitas, despesas, margem e fluxo de caixa em uma única visão.",
+    slug: "data-toys-comercial",
+    title: "Data Toys: Análise Comercial",
+    area: "Varejo",
+    summary: "Receita, pedidos, metas e ranking de produtos de uma rede de brinquedos.",
     whatItShows:
-      "Apresenta a DRE gerencial mês a mês, o fluxo de caixa realizado e projetado, as principais despesas por centro de custo e a evolução das margens bruta e líquida.",
+      "Apresenta a receita, o número de pedidos e de itens vendidos, as vendas ao longo do tempo comparadas à meta, o ranking dos produtos mais vendidos, a participação de cada categoria, o atingimento da meta e um mapa de vendas por estado e região, com filtros por tipo de venda (online ou presencial), produto e loja.",
     purpose: [
-      "Saber exatamente onde o dinheiro entra e para onde vai",
-      "Antecipar meses de caixa apertado",
-      "Controlar despesas por centro de custo",
-      "Apoiar decisões de preço, investimento e corte de custos",
+      "Saber, a qualquer momento, quanto da meta já foi atingido",
+      "Comparar o desempenho das lojas e dos canais online e presencial",
+      "Identificar os produtos campeões e os que vendem pouco",
+      "Ver em quais estados e regiões a marca é mais forte",
     ],
-    kpis: ["Receita líquida", "EBITDA", "Margem líquida", "Saldo de caixa", "Despesas por centro de custo"],
-    audience: "Sócios, diretoria e controladoria",
-    sources: ["ERP financeiro", "Extratos bancários", "Excel"],
-    link: "",
-    isTemplate: true,
-    accent: "cyan",
-  },
-  {
-    slug: "rh-pessoas",
-    title: "Gestão de Pessoas (RH)",
-    area: "RH",
-    summary: "Headcount, turnover, absenteísmo e custo da folha por área.",
-    whatItShows:
-      "Reúne quadro de funcionários, admissões e desligamentos, turnover por área, absenteísmo, horas extras e custo total da folha, com filtros por unidade, cargo e período.",
-    purpose: [
-      "Entender por que e onde as pessoas estão saindo",
-      "Controlar horas extras e custo da folha",
-      "Planejar contratações com base em dados",
-      "Acompanhar indicadores de diversidade e tempo de casa",
-    ],
-    kpis: ["Headcount", "Turnover", "Absenteísmo", "Custo da folha", "Horas extras"],
-    audience: "RH, gestores de área e diretoria",
-    sources: ["Sistema de folha", "Ponto eletrônico", "Planilhas de RH"],
-    link: "",
-    isTemplate: true,
+    kpis: ["Receita", "Pedidos", "Itens vendidos", "Atingimento de meta", "Vendas por categoria", "Ranking de produtos"],
+    audience: "Diretoria, gerentes de loja e equipe comercial",
+    sources: ["Sistema de vendas (PDV)", "E-commerce", "Planilha de metas"],
+    link: links.dataToys,
+    embedUrl: embedFrom(links.dataToys),
+    image: "/dashboards/data-toys.png",
+    isTemplate: false,
     accent: "violet",
   },
   {
-    slug: "marketing-performance",
-    title: "Performance de Marketing",
-    area: "Marketing",
-    summary: "Investimento, leads, custo por lead e retorno de cada campanha.",
+    slug: "financeiro",
+    title: "Dashboard Financeiro",
+    area: "Financeiro",
+    summary: "Receitas, despesas, saldo e extrato detalhado em uma única tela.",
     whatItShows:
-      "Consolida investimento e resultados de Google Ads, Meta Ads e redes sociais: alcance, cliques, leads gerados, custo por lead, conversão em vendas e retorno sobre o investimento por campanha.",
+      "Mostra a evolução mensal de receitas e despesas, os totais de receita, despesa e saldo do período, o extrato detalhado de lançamentos (data, unidade, tipo, categoria, forma de pagamento e valor), a análise das despesas por categoria e a composição da receita.",
     purpose: [
-      "Saber quais canais e campanhas realmente trazem clientes",
-      "Realocar verba para o que dá mais retorno",
-      "Acompanhar o funil do clique até a venda",
-      "Mostrar resultados de marketing com clareza para a diretoria",
+      "Saber exatamente onde o dinheiro entra e para onde vai",
+      "Controlar as despesas por categoria e encontrar excessos",
+      "Acompanhar o saldo do período sem montar planilhas",
+      "Consultar qualquer lançamento com poucos cliques",
     ],
-    kpis: ["Investimento", "Leads", "Custo por lead (CPL)", "Taxa de conversão", "ROI / ROAS"],
-    audience: "Marketing, comercial e diretoria",
-    sources: ["Google Ads", "Meta Ads", "Google Analytics", "CRM"],
-    link: "",
-    isTemplate: true,
-    accent: "brand",
-  },
-  {
-    slug: "operacoes-producao",
-    title: "Operações e Produção",
-    area: "Operações",
-    summary: "Produtividade, prazos de entrega e eficiência da operação.",
-    whatItShows:
-      "Acompanha volume produzido, eficiência por linha ou equipe, entregas no prazo, retrabalho e paradas, com visão diária, semanal e mensal.",
-    purpose: [
-      "Encontrar gargalos que atrasam a operação",
-      "Reduzir retrabalho e desperdício",
-      "Cumprir prazos de entrega com previsibilidade",
-      "Comparar desempenho entre turnos, equipes e unidades",
-    ],
-    kpis: ["Produção realizada", "OEE / eficiência", "Entregas no prazo (OTD)", "% de retrabalho", "Tempo parado"],
-    audience: "Gerência de operações, supervisores e planejamento",
-    sources: ["ERP", "Apontamentos de produção", "Excel"],
-    link: "",
-    isTemplate: true,
+    kpis: ["Receita", "Despesa", "Saldo", "Despesas por categoria", "Composição da receita"],
+    audience: "Sócios, diretoria e equipe financeira",
+    sources: ["ERP financeiro", "Extratos bancários", "Excel"],
+    link: links.financeiro,
+    embedUrl: embedFrom(links.financeiro),
+    image: "/dashboards/financeiro.png",
+    isTemplate: false,
     accent: "cyan",
   },
   {
-    slug: "estoque-compras",
-    title: "Estoque e Compras",
-    area: "Estoque",
-    summary: "Giro, cobertura, rupturas e curva ABC dos produtos.",
+    slug: "logistica",
+    title: "Dashboard de Logística",
+    area: "Logística",
+    summary: "Frete, prazos de entrega, viagens e desempenho por região.",
     whatItShows:
-      "Exibe saldo e valor em estoque, giro e dias de cobertura por produto, itens em ruptura ou parados, curva ABC e o histórico de compras por fornecedor.",
+      "Apresenta o mapa das entregas, a evolução do valor do frete, o indicador de entregas no prazo (On Time Delivery), as viagens por tipo de veículo, a performance por região (no prazo e em atraso) e os totais de custo de transporte, viagens, cubagem e peso, com filtros por período, transportadora, cidade de destino e tipo de entrega.",
     purpose: [
-      "Evitar falta de produtos e vendas perdidas",
-      "Reduzir dinheiro parado em estoque",
-      "Definir o que, quanto e quando comprar",
-      "Avaliar fornecedores por prazo e preço",
+      "Acompanhar quantas entregas chegam no prazo",
+      "Comparar transportadoras e regiões com mais atrasos",
+      "Controlar o custo do frete ao longo do tempo",
+      "Planejar a frota de acordo com volume, peso e cubagem",
     ],
-    kpis: ["Valor em estoque", "Giro", "Dias de cobertura", "Itens em ruptura", "Curva ABC"],
-    audience: "Compras, logística e financeiro",
-    sources: ["ERP", "WMS", "Planilhas de compras"],
-    link: "",
-    isTemplate: true,
+    kpis: ["On Time Delivery (OTD)", "Custo total de transporte", "Total de viagens", "Cubagem", "Peso transportado"],
+    audience: "Gestores de logística, transporte e operações",
+    sources: ["TMS (sistema de transporte)", "ERP", "Planilhas das transportadoras"],
+    link: links.logistica,
+    embedUrl: embedFrom(links.logistica),
+    image: "/dashboards/logistica.png",
+    isTemplate: false,
+    accent: "brand",
+  },
+  {
+    slug: "agrofruits",
+    title: "Agrofruits: Receita e Sazonalidade",
+    area: "Agronegócio",
+    summary: "Receita, volume, safras, fazendas e exportação de frutas.",
+    whatItShows:
+      "Mostra a receita e o volume do período, a receita por sazonalidade ao longo dos meses, um calendário de sazonalidade de cada cultivo, a receita por fazenda, os países importadores num mapa e a participação de cada tipo de transporte, com filtros por país e período.",
+    purpose: [
+      "Planejar a produção de acordo com a época de cada fruta",
+      "Comparar a rentabilidade das fazendas",
+      "Enxergar os principais países compradores",
+      "Escolher o transporte mais vantajoso para cada destino",
+    ],
+    kpis: ["Receita", "Volume", "Receita por fazenda", "Receita por país importador", "Tipo de transporte"],
+    audience: "Produtores, diretoria e área de exportação",
+    sources: ["ERP", "Controle de produção", "Planilhas de exportação"],
+    link: links.agrofruits,
+    embedUrl: embedFrom(links.agrofruits),
+    image: "/dashboards/agrofruits.png",
+    isTemplate: false,
+    accent: "cyan",
+  },
+  {
+    slug: "painel-de-convenios",
+    title: "Painel de Indicadores de Convênios",
+    area: "Setor Público",
+    summary: "Situação e prazos dos convênios em execução, por gestor e por ano.",
+    whatItShows:
+      "Painel da Secretaria de Planejamento, Orçamento e Gestão da Paraíba. Mostra os convênios em execução separados em prazo adequado, em alerta e crítico, a quantidade por gestor e por status (verde, amarelo e vermelho), a distribuição por status e os convênios por ano de vigência, com filtros por data, processo, convenente, objeto, valor e status.",
+    purpose: [
+      "Saber quais convênios estão perto de vencer",
+      "Agir antes que um prazo se torne crítico",
+      "Acompanhar a carteira de cada gestor",
+      "Dar transparência à situação dos convênios",
+    ],
+    kpis: ["Convênios com prazo adequado", "Em alerta de prazo", "Prazo crítico", "Status por gestor", "Convênios por ano de vigência"],
+    audience: "Gestores públicos e equipes de acompanhamento de convênios",
+    sources: ["Sistema de processos", "Base de convênios", "Excel"],
+    link: links.convenios,
+    embedUrl: embedFrom(links.convenios),
+    image: "/dashboards/convenios.png",
+    isTemplate: false,
     accent: "violet",
   },
 ];

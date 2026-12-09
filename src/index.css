@@ -4,17 +4,17 @@
 
 @layer base {
   :root {
-    /* Paleta WB (HSL) */
-    --bg: 216 33% 5%;        /* #080B10 fundo */
-    --surface: 217 28% 9%;   /* #10151D cartões */
-    --line: 216 20% 17%;     /* #222A35 divisores */
-    --fg: 210 30% 94%;       /* #EAF0F6 texto */
-    --muted: 214 14% 62%;    /* #929DAB texto secundário */
-    --brand: 48 90% 51%;     /* #F2C811 amarelo Power BI */
-    --cyan: 189 85% 53%;     /* #22CFEE dados */
-    --violet: 255 80% 70%;   /* #9B87F5 apoio */
+    /* Paleta WB (HSL): preto + verde-limão neon */
+    --bg: 0 0% 4%;           /* #0A0A0A fundo */
+    --surface: 0 0% 8%;      /* #141414 cartões */
+    --line: 0 0% 15%;        /* #262626 divisores */
+    --fg: 0 0% 96%;          /* #F5F5F5 texto */
+    --muted: 0 0% 62%;       /* #9E9E9E texto secundário */
+    --brand: 76 93% 57%;     /* #C5F52F verde-limão (destaque) */
+    --cyan: 158 72% 62%;     /* #5EE6B4 verde-menta (dados) */
+    --violet: 70 100% 80%;   /* #F0FF99 limão claro (apoio) */
     --destructive: 0 75% 62%;
-    --radius: 1rem;
+    --radius: 1.5rem;
   }
 
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; color-scheme: dark; }
@@ -34,21 +34,24 @@
   /* Rótulo técnico em fonte mono, ex: // 01 VENDAS */
   .label { @apply font-mono text-label uppercase text-muted; }
 
-  .card { @apply rounded-lg border border-line bg-surface; }
+  .card { @apply rounded-lg border border-line/80 bg-surface; }
+
+  /* Cartão em destaque, verde-limão sólido (como na referência) */
+  .card-brand { @apply rounded-lg bg-brand text-bg; }
 
   .grid-bg {
     background-image:
-      linear-gradient(hsl(var(--line) / 0.45) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--line) / 0.45) 1px, transparent 1px);
+      linear-gradient(hsl(var(--line) / 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--line) / 0.35) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
   .glow {
-    background: radial-gradient(60% 60% at 50% 0%, hsl(var(--brand) / 0.16), transparent 70%);
+    background: radial-gradient(60% 60% at 50% 0%, hsl(var(--brand) / 0.14), transparent 70%);
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-brand via-[hsl(38_95%_60%)] to-cyan bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brand via-[hsl(90_85%_62%)] to-cyan bg-clip-text text-transparent;
   }
 
   .link-arrow { @apply inline-flex items-center gap-2 font-mono text-sm text-brand transition-[gap,color] duration-300 ease-soft hover:gap-3 hover:text-fg; }

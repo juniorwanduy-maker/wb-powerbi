@@ -1,4 +1,4 @@
-export type DashboardArea = "Vendas" | "Financeiro" | "RH" | "Marketing" | "Operações" | "Estoque";
+export type DashboardArea = "Vendas" | "Varejo" | "Financeiro" | "Logística" | "Agronegócio" | "Setor Público";
 
 export interface Dashboard {
   slug: string;

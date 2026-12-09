@@ -30,8 +30,8 @@ export default {
         destructive: { DEFAULT: "hsl(var(--destructive))", foreground: "hsl(var(--fg))" },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', "Inter", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Sora", "Manrope", "sans-serif"],
+        sans: ["Manrope", "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       fontSize: {
@@ -40,7 +40,7 @@ export default {
         display: ["clamp(2.75rem, 7.5vw, 6rem)", { lineHeight: "1", letterSpacing: "-0.04em" }],
       },
       spacing: { section: "clamp(5rem, 11vw, 9rem)" },
-      borderRadius: { lg: "1rem", md: "0.75rem", sm: "0.5rem" },
+      borderRadius: { lg: "1.5rem", md: "1rem", sm: "0.625rem" },
       transitionTimingFunction: { soft: "cubic-bezier(0.22, 1, 0.36, 1)" },
       keyframes: {
         "fade-up": {
