@@ -4,7 +4,7 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line">
+    <footer className="border-t border-line/50">
       <div className="container py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -39,7 +39,7 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="mt-16 flex flex-col gap-3 border-t border-line pt-8 font-mono text-xs text-muted md:flex-row md:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-line/50 pt-8 font-mono text-xs text-muted md:flex-row md:justify-between">
           <p>© {new Date().getFullYear()} {company.fullName}. Todos os direitos reservados.</p>
           <p>Power BI é uma marca registrada da Microsoft Corporation.</p>
         </div>

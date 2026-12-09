@@ -29,10 +29,21 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding] duration-500 ease-soft",
-        scrolled || open ? "border-line bg-bg/85 py-3 backdrop-blur-md" : "border-transparent bg-transparent py-5",
+        "fixed inset-x-0 top-0 z-50 border-b transition-[border-color,padding] duration-500 ease-soft",
+        scrolled || open ? "border-line/60 py-3" : "border-transparent py-5",
       )}
     >
+      {/*
+        Fundo desfocado numa camada separada. Se o desfoque ficasse no próprio <header>,
+        o menu do celular (position: fixed) ficaria preso dentro dele e perderia o fundo.
+      */}
+      <div
+        aria-hidden
+        className={cn(
+          "absolute inset-0 -z-10 backdrop-blur-md transition-[opacity,background-color] duration-500 ease-soft",
+          open ? "bg-bg opacity-100" : scrolled ? "bg-bg/80 opacity-100" : "bg-bg/0 opacity-0",
+        )}
+      />
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-brand focus:px-4 focus:py-2 focus:text-bg">
         Pular para o conteúdo
       </a>
@@ -82,7 +93,7 @@ export function Header() {
       <div
         id="menu-mobile"
         className={cn(
-          "fixed inset-x-0 bottom-0 top-[65px] bg-bg transition-[opacity,visibility] duration-300 lg:hidden",
+          "fixed inset-x-0 bottom-0 top-[65px] overflow-y-auto bg-bg transition-[opacity,visibility] duration-500 ease-soft lg:hidden",
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >

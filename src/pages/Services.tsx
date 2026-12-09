@@ -43,7 +43,7 @@ export default function Services() {
         </ol>
       </section>
 
-      <section className="border-t border-line py-section" aria-labelledby="para-quem">
+      <section className="border-t border-line/50 py-section" aria-labelledby="para-quem">
         <div className="container grid items-center gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <SectionLabel>Para quem</SectionLabel>

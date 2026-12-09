@@ -19,8 +19,7 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line">
-        <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,black,transparent)]" aria-hidden />
+      <section className="relative overflow-hidden border-b border-line/50">
         <div className="glow absolute inset-0" aria-hidden />
         <div className="container relative grid items-center gap-14 pb-20 pt-32 md:pb-28 md:pt-40 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -120,7 +119,7 @@ export default function Home() {
       </section>
 
       {/* Dashboards */}
-      <section className="border-t border-line py-section" aria-labelledby="dash-titulo">
+      <section className="border-t border-line/50 py-section" aria-labelledby="dash-titulo">
         <div className="container">
           <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -149,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* Serviços */}
-      <section className="border-t border-line py-section" aria-labelledby="serv-titulo">
+      <section className="border-t border-line/50 py-section" aria-labelledby="serv-titulo">
         <div className="container">
           <Reveal className="mb-14 max-w-2xl">
             <SectionLabel index="03">Serviços</SectionLabel>
@@ -177,7 +176,7 @@ export default function Home() {
       </section>
 
       {/* Como trabalhamos */}
-      <section className="border-t border-line py-section" aria-labelledby="processo-titulo">
+      <section className="border-t border-line/50 py-section" aria-labelledby="processo-titulo">
         <div className="container grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <SectionLabel index="04">Como funciona</SectionLabel>

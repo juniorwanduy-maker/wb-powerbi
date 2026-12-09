@@ -25,8 +25,7 @@ export default function DashboardDetail() {
 
   return (
     <article>
-      <header className="relative overflow-hidden border-b border-line">
-        <div className="grid-bg absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" aria-hidden />
+      <header className="relative overflow-hidden border-b border-line/50">
         <div className="glow absolute inset-0" aria-hidden />
         <Reveal className="container relative pb-12 pt-32 md:pt-40">
           <Link to="/dashboards" className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-brand">
@@ -108,7 +107,7 @@ export default function DashboardDetail() {
         </div>
       </section>
 
-      <Link to={`/dashboards/${next.slug}`} className="group block border-t border-line">
+      <Link to={`/dashboards/${next.slug}`} className="group block border-t border-line/50">
         <div className="container flex flex-col justify-between gap-6 py-14 md:flex-row md:items-center">
           <div>
             <p className="label">Próximo dashboard</p>

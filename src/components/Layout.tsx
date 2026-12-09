@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { Toaster } from "./ui/sonner";
+import { BackgroundFx } from "./BackgroundFx";
 
 /** Restaura o topo da página a cada mudança de rota (ou rola até a âncora). */
 function ScrollManager() {
@@ -37,6 +38,7 @@ export function Layout() {
   const { pathname } = useLocation();
   return (
     <>
+      <BackgroundFx />
       <ScrollManager />
       <CardSpotlight />
       <Header />

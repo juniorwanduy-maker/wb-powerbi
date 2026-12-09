@@ -41,7 +41,7 @@ export default function PowerBI() {
       </section>
 
       {/* Como funciona */}
-      <section className="border-t border-line py-section" aria-labelledby="como-funciona">
+      <section className="border-t border-line/50 py-section" aria-labelledby="como-funciona">
         <div className="container">
           <Reveal className="mb-14 max-w-2xl">
             <SectionLabel index="02">Como funciona</SectionLabel>
@@ -66,7 +66,7 @@ export default function PowerBI() {
       </section>
 
       {/* Para que serve */}
-      <section className="border-t border-line py-section" aria-labelledby="para-que-serve">
+      <section className="border-t border-line/50 py-section" aria-labelledby="para-que-serve">
         <div className="container">
           <Reveal className="mb-14 max-w-2xl">
             <SectionLabel index="03">Para que serve</SectionLabel>
@@ -90,7 +90,7 @@ export default function PowerBI() {
       </section>
 
       {/* Perguntas frequentes */}
-      <section className="border-t border-line py-section" aria-labelledby="faq">
+      <section className="border-t border-line/50 py-section" aria-labelledby="faq">
         <div className="container grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <SectionLabel index="04">Dúvidas</SectionLabel>
