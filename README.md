@@ -11,6 +11,10 @@ npm run dev      # http://localhost:5173
 npm run build    # build de produção em /dist
 ```
 
+## Atalho: SITE.bat
+
+Dê dois cliques em `SITE.bat` para abrir um menu que roda o site, testa o build e publica as alterações no GitHub (a Vercel atualiza sozinha). Ele pode ser copiado para a Área de Trabalho.
+
 ## Como colocar os seus dashboards reais
 
 Tudo fica em `src/data/dashboards.ts`. Para cada um dos 6 dashboards:
